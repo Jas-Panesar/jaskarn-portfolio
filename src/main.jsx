@@ -17,6 +17,7 @@ import {
   Menu,
   Phone,
   RadioTower,
+  Search,
   Terminal,
   X,
 } from 'lucide-react';
@@ -62,6 +63,17 @@ const skills = [
     icon: Code2,
     items: ['JavaScript', 'React', 'jQuery', 'HTML', 'CSS', 'Agile / Scrum', 'Data structures & algorithms'],
   },
+];
+
+const skillFilters = [
+  { label: 'All', group: null },
+  { label: 'Backend', group: 'Backend engineering' },
+  { label: 'Messaging', group: 'Messaging & integration' },
+  { label: 'Data', group: 'Databases & data' },
+  { label: 'Testing', group: 'Testing & quality' },
+  { label: 'Cloud', group: 'Cloud & delivery' },
+  { label: 'Tools', group: 'Monitoring & tools' },
+  { label: 'Frontend', group: 'Frontend & ways of working' },
 ];
 
 const experience = [
@@ -151,10 +163,29 @@ function App() {
   const [photoOpen, setPhotoOpen] = React.useState(false);
   const [activeSection, setActiveSection] = React.useState('home');
   const [selectedExperience, setSelectedExperience] = React.useState(experience.length - 1);
+  const [skillCategory, setSkillCategory] = React.useState(() =>
+    window.matchMedia('(max-width: 600px)').matches ? 'Backend' : 'All'
+  );
+  const [skillQuery, setSkillQuery] = React.useState('');
   const photoDialogRef = React.useRef(null);
   const close = () => setMenuOpen(false);
   const navigation = ['About', 'Skills', 'Experience', 'Projects', 'Education', 'Recognition', 'Contact'];
   const selectedJob = experience[selectedExperience];
+  const activeSkillFilter = skillFilters.find((filter) => filter.label === skillCategory) ?? skillFilters[0];
+  const normalizedSkillQuery = skillQuery.trim().toLowerCase();
+  const visibleSkillGroups = skills.map((skillGroup) => {
+    const groupMatches = normalizedSkillQuery && skillGroup.group.toLowerCase().includes(normalizedSkillQuery);
+    return {
+      ...skillGroup,
+      visibleItems: groupMatches
+        ? skillGroup.items
+        : skillGroup.items.filter((item) => item.toLowerCase().includes(normalizedSkillQuery)),
+      groupMatches,
+    };
+  }).filter((skillGroup) =>
+    (!activeSkillFilter.group || activeSkillFilter.group === skillGroup.group) &&
+    (!normalizedSkillQuery || skillGroup.groupMatches || skillGroup.visibleItems.length > 0)
+  );
 
   React.useEffect(() => {
     if (photoOpen) photoDialogRef.current?.showModal();
@@ -259,10 +290,21 @@ function App() {
       <section className="section-wrap section" id="skills">
         <div className="section-kicker">02 / TOOLKIT</div>
         <div className="section-heading-row"><h2>Technical <span className="muted-heading">stack.</span></h2><p>Technologies and practices from backend, integration, cloud, testing, and full stack work.</p></div>
-        <div className="skill-grid">{skills.map(({ group, icon: Icon, items }) => <article className="skill-card" key={group}>
+        <div className="skill-explorer">
+          <div className="skill-search-wrap">
+            <Search size={16} aria-hidden="true" />
+            <input type="search" aria-label="Search technologies" placeholder="Search technologies…" value={skillQuery} onChange={(event) => setSkillQuery(event.target.value)} />
+            {skillQuery && <button type="button" className="skill-clear" onClick={() => setSkillQuery('')}>Clear</button>}
+          </div>
+          <div className="skill-filters" role="group" aria-label="Filter technologies by category">
+            {skillFilters.map((filter) => <button type="button" className={skillCategory === filter.label ? 'skill-filter is-selected' : 'skill-filter'} aria-pressed={skillCategory === filter.label} key={filter.label} onClick={() => setSkillCategory(filter.label)}>{filter.label}</button>)}
+          </div>
+          <p className="skill-result-count" aria-live="polite">{normalizedSkillQuery ? `${visibleSkillGroups.reduce((count, group) => count + (group.groupMatches ? group.items.length : group.visibleItems.length), 0)} matching technologies` : `${visibleSkillGroups.reduce((count, group) => count + group.visibleItems.length, 0)} technologies`}</p>
+        </div>
+        {visibleSkillGroups.length > 0 ? <div className="skill-grid">{visibleSkillGroups.map(({ group, icon: Icon, visibleItems }) => <article className="skill-card" key={group}>
           <div className="skill-icon"><Icon size={20} aria-hidden="true"/></div><h3>{group}</h3>
-          <div className="tag-list">{items.map((item) => <span className="tag" key={item}>{item}</span>)}</div>
-        </article>)}</div>
+          <div className="tag-list">{visibleItems.map((item) => <span className="tag" key={item}>{item}</span>)}</div>
+        </article>)}</div> : <p className="skill-empty" role="status">No technologies match “{skillQuery}”. Try another search or category.</p>}
       </section>
 
       <section className="section-wrap section" id="experience">
