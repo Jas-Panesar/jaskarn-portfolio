@@ -17,3 +17,15 @@
 @media(max-width:850px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.skill-grid,.education-grid,.credential-grid{grid-template-columns:1fr}.experience-points,.credential-list{font-size:11px}.credential-card{padding:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+.brand-mark{position:relative;overflow:hidden}
+.brand-avatar{position:absolute;left:50%;top:-40%;width:200%;height:300%;max-width:none;object-fit:cover;transform:translateX(-50%)}
+.brand-mark{padding:0;cursor:zoom-in}
+.brand-mark:hover{border-color:var(--cyan)}
+.brand-name{font:700 13px Manrope,sans-serif;letter-spacing:0;color:#edf1fa}
+.photo-dialog{position:fixed;max-width:min(92vw,720px);max-height:90vh;padding:0;border:1px solid #40546c;border-radius:14px;background:#101725;overflow:hidden;box-shadow:0 24px 90px rgba(0,0,0,.7)}
+.photo-dialog::backdrop{background:rgba(3,7,13,.84);backdrop-filter:blur(6px)}
+.photo-dialog-crop{position:relative;width:min(62vw,210px);aspect-ratio:1;overflow:hidden}
+.photo-dialog-crop img{position:absolute;left:50%;top:-40%;width:200%;height:300%;max-width:none;object-fit:cover;transform:translateX(-50%)}
+.photo-dialog-close{position:absolute;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center;border:1px solid #52677c;border-radius:50%;background:rgba(9,13,22,.8);color:#fff;cursor:pointer}
+.photo-dialog-close:hover{background:#23364a}
+.photo-dialog-close:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}

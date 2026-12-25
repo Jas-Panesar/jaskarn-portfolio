@@ -27,7 +27,7 @@ const skills = [
     group: 'Backend engineering',
     icon: Code2,
     items: [
-      'Java 8 / 11 / 21', 'Core Java', 'OOP', 'Collections', 'Stream API',
+      'Java 8 / 11 / 17 / 21', 'Core Java', 'OOP', 'Collections', 'Stream API',
       'Multithreading', 'Concurrency', 'Spring', 'Spring Boot', 'Spring Security',
       'Hibernate', 'JPA', 'REST APIs', 'Microservices', 'Design patterns', 'SOLID',
     ],
@@ -139,15 +139,23 @@ const certifications = [
 
 function App() {
   const [menuOpen, setMenuOpen] = React.useState(false);
+  const [photoOpen, setPhotoOpen] = React.useState(false);
+  const photoDialogRef = React.useRef(null);
   const close = () => setMenuOpen(false);
   const navigation = ['About', 'Skills', 'Experience', 'Projects', 'Education', 'Recognition', 'Contact'];
 
+  React.useEffect(() => {
+    if (photoOpen) photoDialogRef.current?.showModal();
+  }, [photoOpen]);
+
   return <>
     <header className="topbar">
-      <a className="brand" href="#home" onClick={close}>
-        <span className="brand-mark">JS</span>
-        <span>JASKARN<span className="brand-muted">.DEV</span></span>
-      </a>
+      <div className="brand">
+        <button className="brand-mark" type="button" aria-label="Enlarge profile photo" onClick={() => setPhotoOpen(true)}>
+          <img className="brand-avatar" src="/jaskarn-singh.jpg" alt="" />
+        </button>
+        <a className="brand-name" href="#home" onClick={close}>Jaskarn Singh</a>
+      </div>
       <button
         className="mobile-toggle"
         type="button"
@@ -180,7 +188,7 @@ function App() {
           <div className="orbit orbit-one"/><div className="orbit orbit-two"/>
           <div className="core"><span className="core-bracket">{'{ }'}</span><span>JAVA</span></div>
           <div className="float-card card-a"><span className="tiny-dot"/> Spring Boot</div>
-          <div className="float-card card-b"><RadioTower size={15}/> Kafka</div>
+          <div className="float-card card-b"><Database size={15}/> Database</div>
           <div className="float-card card-c"><Layers3 size={15}/> Microservices</div>
           <div className="art-caption">ENGINEERING / BUILD / DELIVER</div>
         </div>
@@ -194,7 +202,7 @@ function App() {
           <div className="section-body">
             <p className="body-large">A backend engineer focused on dependable services, thoughtful integrations, and practical improvements to production systems.</p>
             <p>At Infosys, I work across banking and financial services applications, including API onboarding, asynchronous processing, platform upgrades, automated testing, and production support. My experience also includes full stack development and enterprise client-data workflows at TCS.</p>
-            <div className="quick-facts"><div><strong>6 years</strong><span>Experience</span></div><div><strong>Java 8 / 11 / 21</strong><span>Across application work</span></div><div><strong>70%</strong><span>Faster API response on Westpac work</span></div></div>
+            <div className="quick-facts"><div><strong>6 years</strong><span>Experience</span></div><div><strong>Java 8 / 11 / 17 / 21</strong><span>Across application work</span></div><div><strong>70%</strong><span>Faster API response on Westpac work</span></div></div>
           </div>
         </div>
       </section>
@@ -265,8 +273,30 @@ function App() {
       </section>
     </main>
 
+    <dialog
+      ref={photoDialogRef}
+      className="photo-dialog"
+      aria-label="Jaskarn Singh profile photo"
+      onClose={() => setPhotoOpen(false)}
+      onClick={(event) => {
+        if (event.target === photoDialogRef.current) photoDialogRef.current.close();
+      }}
+    >
+      <button className="photo-dialog-close" type="button" aria-label="Close photo" onClick={() => photoDialogRef.current?.close()}>
+        <X size={20} aria-hidden="true" />
+      </button>
+      <div className="photo-dialog-crop">
+        <img src="/jaskarn-singh.jpg" alt="Jaskarn Singh in a suit and red turban." />
+      </div>
+    </dialog>
+
     <footer className="footer">
-      <a className="brand" href="#home"><span className="brand-mark">JS</span><span>JASKARN<span className="brand-muted">.DEV</span></span></a>
+      <div className="brand">
+        <button className="brand-mark" type="button" aria-label="Enlarge profile photo" onClick={() => setPhotoOpen(true)}>
+          <img className="brand-avatar" src="/jaskarn-singh.jpg" alt="" />
+        </button>
+        <a className="brand-name" href="#home">Jaskarn Singh</a>
+      </div>
       <span>© {new Date().getFullYear()} Jaskarn Singh. Built with React.</span>
       <a href="#home">Back to top ↑</a>
     </footer>
