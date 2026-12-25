@@ -66,24 +66,28 @@ const skills = [
 
 const experience = [
   {
-    company: 'Infosys',
-    role: 'Specialist Programmer · Java Backend Developer',
-    period: 'Oct 2024 – Present',
-    context: 'Citizens · Dec 2025 – Present',
+    company: 'Tata Consultancy Services',
+    timelineLabel: 'TCS · HOBS (3UK)',
+    timelinePeriod: '2020 – 2024',
+    role: 'Software Engineer · Full Stack Developer',
+    period: 'Nov 2020 – Sep 2024',
+    context: 'Enterprise client-data workflows',
+    highlight: 'Full stack engineering',
     points: [
-      'Develop and support Java and Spring Boot microservices for banking and payment workflows, REST API integration, and backend processing.',
-      'Support customer adoption of 136 APIs with cross-functional onboarding; rollout is planned across three quarters.',
-      'Build and troubleshoot asynchronous Kafka and IBM MQ workflows, API Connect gateway routing, and downstream integrations.',
-      'Contribute to the Java 11-to-21 upgrade and improve resilience with circuit breakers, fallbacks, health checks, validation, and exception handling.',
-      'Write JUnit 5, Mockito, integration, and Bruno API tests; deploy and troubleshoot on Amazon EKS and OpenShift, monitoring services with Datadog.',
-      'Support Jenkins delivery and Nexus, Snyk, Fortify, and SonarQube quality gates; collaborate on production and environment issues.',
+      'Developed Java 8, Spring, and Hibernate applications with Oracle SQL for client-data workflows.',
+      'Built SOAP services and microservices for client-data retrieval and persistence, plus frontend components in JavaScript, jQuery, HTML, and CSS.',
+      'Optimized SQL queries and backend workflows and supported an Azure HDInsight / Hadoop platform upgrade with Network and Linux teams.',
+      'Contributed to Agile delivery through defect resolution and production support.',
     ],
   },
   {
     company: 'Infosys',
+    timelineLabel: 'Infosys · Westpac',
+    timelinePeriod: '2024 – 2025',
     role: 'Java Backend Developer · Westpac banking domain',
     period: 'Oct 2024 – Nov 2025',
-    context: 'Project experience',
+    context: 'Banking domain · Infosys',
+    highlight: '70% faster API response',
     points: [
       'Developed Java and Spring Boot backend services for banking applications and REST-based integrations.',
       'Implemented Kafka consumers and listeners for real-time event processing and asynchronous workflows.',
@@ -92,15 +96,20 @@ const experience = [
     ],
   },
   {
-    company: 'Tata Consultancy Services',
-    role: 'Software Engineer · Full Stack Developer',
-    period: 'Nov 2020 – Sep 2024',
-    context: 'Enterprise client-data workflows',
+    company: 'Infosys',
+    timelineLabel: 'Infosys · Citizens',
+    timelinePeriod: '2025 – Present',
+    role: 'Specialist Programmer · Java Backend Developer',
+    period: 'Oct 2024 – Present',
+    context: 'Banking and payments · Infosys',
+    highlight: '136 APIs supported',
     points: [
-      'Developed Java 8, Spring, and Hibernate applications with Oracle SQL for client-data workflows.',
-      'Built SOAP services and microservices for client-data retrieval and persistence, plus frontend components in JavaScript, jQuery, HTML, and CSS.',
-      'Optimized SQL queries and backend workflows and supported an Azure HDInsight / Hadoop platform upgrade with Network and Linux teams.',
-      'Contributed to Agile delivery through defect resolution and production support.',
+      'Develop and support Java and Spring Boot microservices for banking and payment workflows, REST API integration, and backend processing.',
+      'Support customer adoption of 136 APIs with cross-functional onboarding; rollout is planned across three quarters.',
+      'Build and troubleshoot asynchronous Kafka and IBM MQ workflows, API Connect gateway routing, and downstream integrations.',
+      'Contribute to the Java 11-to-21 upgrade and improve resilience with circuit breakers, fallbacks, health checks, validation, and exception handling.',
+      'Write JUnit 5, Mockito, integration, and Bruno API tests; deploy and troubleshoot on Amazon EKS and OpenShift, monitoring services with Datadog.',
+      'Support Jenkins delivery and Nexus, Snyk, Fortify, and SonarQube quality gates; collaborate on production and environment issues.',
     ],
   },
 ];
@@ -140,13 +149,49 @@ const certifications = [
 function App() {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [photoOpen, setPhotoOpen] = React.useState(false);
+  const [activeSection, setActiveSection] = React.useState('home');
+  const [selectedExperience, setSelectedExperience] = React.useState(experience.length - 1);
   const photoDialogRef = React.useRef(null);
   const close = () => setMenuOpen(false);
   const navigation = ['About', 'Skills', 'Experience', 'Projects', 'Education', 'Recognition', 'Contact'];
+  const selectedJob = experience[selectedExperience];
 
   React.useEffect(() => {
     if (photoOpen) photoDialogRef.current?.showModal();
   }, [photoOpen]);
+
+  React.useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const targets = ['home', ...navigation.map((item) => item.toLowerCase())]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: '-18% 0px -68% 0px', threshold: [0, 0.1, 0.25, 0.5] });
+    targets.forEach((target) => sectionObserver.observe(target));
+
+    const revealTargets = document.querySelectorAll('.section-wrap.section, .skill-card, .timeline-item, .project-card, .credential-card, .resume-band');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach((target) => {
+      target.classList.add('reveal-on-scroll');
+      revealObserver.observe(target);
+    });
+
+    return () => {
+      sectionObserver.disconnect();
+      revealObserver.disconnect();
+    };
+  }, []);
 
   return <>
     <header className="topbar">
@@ -167,7 +212,11 @@ function App() {
         {menuOpen ? <X aria-hidden="true"/> : <Menu aria-hidden="true"/>}
       </button>
       <nav id="site-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
-        {navigation.map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={close}>{item}</a>)}
+        {navigation.map((item) => {
+          const id = item.toLowerCase();
+          const isActive = activeSection === id;
+          return <a key={item} className={isActive ? 'is-active' : undefined} aria-current={isActive ? 'location' : undefined} href={`#${id}`} onClick={close}>{item}</a>;
+        })}
         <a className="nav-cta" href="#resume" onClick={close}>Resume <ArrowUpRight size={14} aria-hidden="true"/></a>
       </nav>
     </header>
@@ -219,14 +268,41 @@ function App() {
       <section className="section-wrap section" id="experience">
         <div className="section-kicker">03 / EXPERIENCE</div>
         <div className="section-heading-row"><h2>Where I’ve <span className="muted-heading">contributed.</span></h2><p>Enterprise software engineering across banking and client-data applications.</p></div>
-        <div className="timeline">{experience.map((job, index) => <article className="timeline-item" key={`${job.company}-${job.period}`}>
-          <div className="timeline-marker">0{index + 1}</div>
-          <div className="timeline-content">
-            <div className="timeline-top"><div><h3>{job.company}</h3><p className="role">{job.role}</p></div><span className="period">{job.period}</span></div>
-            <p className="experience-context">{job.context}</p>
-            <ul className="experience-points">{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
+        <div className="experience-timeline">
+          <div
+            className="experience-track"
+            role="group"
+            aria-label="Select a career milestone"
+            style={{ '--progress-width': `${selectedExperience * 33.333}%` }}
+          >
+            {experience.map((job, index) => <button
+              className={`timeline-stop${selectedExperience === index ? ' selected' : ''}`}
+              type="button"
+              key={`${job.timelineLabel}-${job.timelinePeriod}`}
+              aria-pressed={selectedExperience === index}
+              aria-controls="experience-detail"
+              onClick={() => setSelectedExperience(index)}
+            >
+              <span className="timeline-stop-node"><span>{String(index + 1).padStart(2, '0')}</span></span>
+              <span className="timeline-stop-label">{job.timelineLabel}</span>
+              <span className="timeline-stop-period">{job.timelinePeriod}</span>
+            </button>)}
           </div>
-        </article>)}</div>
+          <article className="experience-detail" id="experience-detail" aria-live="polite" key={`${selectedJob.timelineLabel}-${selectedJob.timelinePeriod}`}>
+            <div className="experience-detail-head">
+              <div>
+                <p className="experience-context">{selectedJob.context}</p>
+                <h3>{selectedJob.role}</h3>
+                <p className="experience-company">{selectedJob.company}</p>
+              </div>
+              <div className="experience-detail-meta">
+                <span className="period">{selectedJob.period}</span>
+                <span className="experience-highlight">{selectedJob.highlight}</span>
+              </div>
+            </div>
+            <ul className="experience-points">{selectedJob.points.map((point) => <li key={point}>{point}</li>)}</ul>
+          </article>
+        </div>
       </section>
 
       <section className="section-wrap section" id="projects">
