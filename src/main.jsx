@@ -240,7 +240,7 @@ function App() {
         </div>
         <div className="credential-grid">
           <article className="credential-card"><div className="skill-icon"><Code2 size={20} aria-hidden="true"/></div><h3>Certifications & achievements</h3><ul className="credential-list">{certifications.map((item) => <li key={typeof item === 'string' ? item : item.label}>{typeof item === 'string' ? item : <a href={item.href} target="_blank" rel="noreferrer">{item.label} <ExternalLink size={13} aria-hidden="true"/></a>}</li>)}</ul></article>
-          <article className="credential-card"><div className="skill-icon"><Award size={20} aria-hidden="true"/></div><h3>Awards & recognition</h3><ul className="credential-list">{recognitions.map((item) => <li key={item}>{item}</li>)}</ul></article>
+          <article className="credential-card" id="recognition"><div className="skill-icon"><Award size={20} aria-hidden="true"/></div><h3>Awards & recognition</h3><ul className="credential-list">{recognitions.map((item) => <li key={item}>{item}</li>)}</ul></article>
         </div>
       </section>
 
