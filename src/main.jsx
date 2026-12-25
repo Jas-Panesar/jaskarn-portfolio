@@ -128,6 +128,13 @@ const experience = [
 
 const projects = [
   {
+    name: 'OrderFlow · Order fulfillment platform',
+    type: 'Personal project · Event-driven microservices',
+    description: 'An end-to-end Java 21 platform with Spring Boot services, Kafka event flows, PostgreSQL, transactional outboxes, idempotent consumers, and Docker Compose.',
+    tags: ['Java 21', 'Spring Boot', 'Kafka', 'Redpanda', 'PostgreSQL', 'Docker'],
+    sourceUrl: 'https://github.com/Jas-Panesar/jaskarn-portfolio/tree/main/projects/orderflow-platform',
+  },
+  {
     name: 'Westpac · Banking services',
     type: 'Enterprise banking · Backend',
     description: 'Java and Spring Boot services, REST integrations, and Kafka event processing. SQL and caching improvements reduced API response time by 70%.',
@@ -354,6 +361,7 @@ function App() {
           <div className="project-top"><span>PROJECT / 0{index + 1}</span><BriefcaseBusiness size={19} aria-hidden="true"/></div>
           <div><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p></div>
           <div className="tag-list">{project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
+          {project.sourceUrl && <a className="project-source" href={project.sourceUrl} target="_blank" rel="noreferrer">View source <ArrowUpRight size={14} aria-hidden="true"/></a>}
         </article>)}</div>
       </section>
 

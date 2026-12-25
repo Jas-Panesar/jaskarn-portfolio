@@ -80,3 +80,4 @@
 .skill-empty{padding:24px;border:1px dashed #31445a;border-radius:9px;color:#9ba8ba;font-size:13px}
 @media(max-width:600px){.skill-filters{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 7px;scrollbar-width:thin}.skill-filter{flex:none}.skill-search-wrap{width:100%}}
 @media(prefers-reduced-motion:reduce){.skill-search-wrap,.skill-filter{transition:none}}
+.project-source{width:max-content;display:inline-flex;align-items:center;gap:7px;color:var(--cyan);font:10px 'DM Mono',monospace;margin-top:15px}.project-source:hover{color:#b1f4ff}
