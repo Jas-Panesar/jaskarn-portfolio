@@ -130,9 +130,10 @@ const projects = [
   {
     name: 'OrderFlow · Order fulfillment platform',
     type: 'Personal project · Event-driven microservices',
-    description: 'An end-to-end Java 21 platform with Spring Boot services, Kafka event flows, PostgreSQL, transactional outboxes, idempotent consumers, and Docker Compose.',
-    tags: ['Java 21', 'Spring Boot', 'Kafka', 'Redpanda', 'PostgreSQL', 'Docker'],
+    description: 'An end-to-end order fulfillment platform with a React operations dashboard, Java 21 microservices, Kafka event flows, PostgreSQL, transactional outboxes, and idempotent consumers.',
+    tags: ['React', 'Java 21', 'Spring Boot', 'Kafka', 'Redpanda', 'PostgreSQL', 'Docker'],
     sourceUrl: 'https://github.com/Jas-Panesar/orderflow-platform',
+    liveUrl: 'https://orderflow-dashboard-nine.vercel.app',
   },
   {
     name: 'Westpac · Banking services',
@@ -356,12 +357,13 @@ function App() {
 
       <section className="section-wrap section" id="projects">
         <div className="section-kicker">04 / SELECTED WORK</div>
-        <div className="section-heading-row"><h2>Projects & <span className="muted-heading">practice.</span></h2><p>Banking services and a full stack social application.</p></div>
+        <div className="section-heading-row"><h2>Projects & <span className="muted-heading">practice.</span></h2><p>Event-driven fulfillment, banking services, and a full stack social application.</p></div>
         <div className="project-grid">{projects.map((project, index) => <article className="project-card" key={project.name}>
           <div className="project-top"><span>PROJECT / 0{index + 1}</span><BriefcaseBusiness size={19} aria-hidden="true"/></div>
           <div><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p></div>
           <div className="tag-list">{project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
           {project.sourceUrl && <a className="project-source" href={project.sourceUrl} target="_blank" rel="noreferrer">View source <ArrowUpRight size={14} aria-hidden="true"/></a>}
+          {project.liveUrl && <a className="project-source" style={{marginLeft: 18}} href={project.liveUrl} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={14} aria-hidden="true"/></a>}
         </article>)}</div>
       </section>
 
