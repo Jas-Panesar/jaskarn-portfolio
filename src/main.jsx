@@ -132,7 +132,7 @@ const projects = [
     type: 'Personal project · Event-driven microservices',
     description: 'An end-to-end Java 21 platform with Spring Boot services, Kafka event flows, PostgreSQL, transactional outboxes, idempotent consumers, and Docker Compose.',
     tags: ['Java 21', 'Spring Boot', 'Kafka', 'Redpanda', 'PostgreSQL', 'Docker'],
-    sourceUrl: 'https://github.com/Jas-Panesar/jaskarn-portfolio/tree/main/projects/orderflow-platform',
+    sourceUrl: 'https://github.com/Jas-Panesar/orderflow-platform',
   },
   {
     name: 'Westpac · Banking services',
